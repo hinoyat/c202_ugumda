@@ -76,7 +76,7 @@ public class DiaryServiceImpl implements DiaryService {
                 .isPublic(request.getIsPublic())
                 .createdAt(now)
                 .updatedAt(now)
-                .videoUrl("https://uggumda.s3.ap-northeast-2.amazonaws.com/Video_8551152a-a54b-42f3-add2-35137fe7e76d.mp4")
+                .videoUrl("pending")
                 .isDeleted("N")
                 .x(coordinates.getX())
                 .y(coordinates.getY())
@@ -353,22 +353,16 @@ public class DiaryServiceImpl implements DiaryService {
 
             diary.setVideo(newUrl);
 
+            diaryRepository.save(diary);
+
             alarmService.sendVideoCreatedAlarm(
                     diary.getUserSeq(),
                     diary.getTitle(),
                     diary.getDiarySeq()
             );
-            diaryRepository.save(diary);
         } catch (Exception e) {
             log.info("일기 url 변환 로그{}", e.getMessage());
-            alarmService.sendVideoCreatedAlarm(
-                    diary.getUserSeq(),
-                    diary.getTitle(),
-                    diary.getDiarySeq()
-            );
-            String defaultUrl = "https://uggumda.s3.ap-northeast-2.amazonaws.com/video_39b77817-feea-42ad-922a-267670421954_20250410163314.mp4";
-            diary.setVideo(defaultUrl);
-//            throw new AiCallFailedException("영상 생성에 실패했습니다");
+            throw new AiCallFailedException("영상 생성에 실패했습니다");
         }
     }
 
