@@ -2,8 +2,6 @@
 
 ![main](./readme/home.png)
 
-- 배포 URL : https://j12c202.p.ssafy.io/
-
 <br>
 
 ## 프로젝트 소개
